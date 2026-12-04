@@ -1,0 +1,18 @@
+# Mirrors debian testing-security source packages into ghcr.io/muqtxdir.
+name: zarya-oci:testing-security-src
+
+on:
+  schedule:
+    # every 6 hours, after the security binary packages
+    - cron: "20 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  mirror:
+    uses: ./.github/workflows/mirror.yml
+    with:
+      config: testing/testing-security-src.yaml

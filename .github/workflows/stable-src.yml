@@ -1,0 +1,18 @@
+# Mirrors debian stable source packages into ghcr.io/muqtxdir.
+name: zarya-oci:stable-src
+
+on:
+  schedule:
+    # daily, an hour after the binary packages
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  mirror:
+    uses: ./.github/workflows/mirror.yml
+    with:
+      config: stable/stable-src.yaml

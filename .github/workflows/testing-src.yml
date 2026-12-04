@@ -1,4 +1,4 @@
-# Mirrors debian testing source packages into ghcr.io/muqtxdir.
+# Mirrors debian testing and testing-security source packages.
 name: zarya-oci:testing-src
 
 on:
@@ -14,5 +14,7 @@ permissions:
 jobs:
   mirror:
     uses: ./.github/workflows/mirror.yml
+    secrets: inherit
     with:
-      config: testing/testing-src.yaml
+      config: testing/aaina.yml
+      sync: sources

@@ -4,16 +4,20 @@ on:
   workflow_call:
     inputs:
       config:
-        description: the config to sync
+        description: the aaina.yml to sync
         type: string
         required: true
+      sync:
+        description: packages or sources
+        type: string
+        default: packages
 
 jobs:
   mirror:
-    name: ${{ inputs.config }}
+    name: ${{ inputs.config }} (${{ inputs.sync }})
     runs-on: ubuntu-26.04
     concurrency:
-      group: mirror-${{ inputs.config }}
+      group: mirror-${{ inputs.config }}-${{ inputs.sync }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
@@ -26,10 +30,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - uses: docker/login-action@v4
+        with:
+          registry: quay.io
+          username: ${{ vars.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
+
       - run: >-
           docker run --rm
           -v "$PWD:/work"
           -v "$HOME/.docker:/home/aaina/.docker:ro"
-          ghcr.io/muqtxdir/aaina -c "$CONFIG"
+          ghcr.io/muqtxdir/aaina -c "$CONFIG" --sync "$SYNC"
         env:
           CONFIG: ${{ inputs.config }}
+          SYNC: ${{ inputs.sync }}

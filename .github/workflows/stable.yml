@@ -1,3 +1,4 @@
+# Mirrors debian stable and stable-security binary packages.
 name: zarya-oci:stable
 
 on:
@@ -13,5 +14,6 @@ permissions:
 jobs:
   mirror:
     uses: ./.github/workflows/mirror.yml
+    secrets: inherit
     with:
-      config: stable/stable.yaml
+      config: stable/aaina.yml

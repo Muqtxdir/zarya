@@ -21,7 +21,7 @@ target "default" {
   matrix = {
     release = [
       "stable",
-      # "testing", # once testing's mirror has synced
+      "testing",
     ]
   }
 
@@ -29,7 +29,7 @@ target "default" {
   dockerfile = "container-images/Dockerfile"
   contexts = {
     mkosi-image       = "docker-image://ghcr.io/slipstage/images/mkosi:latest"
-    apt-transport-oci = "https://github.com/AkihiroSuda/apt-transport-oci.git#v0.2.0"
+    apt-transport-oci = "https://github.com/Muqtxdir/apt-transport-oci.git#fix/mirror-sources"
     release = release
   }
 

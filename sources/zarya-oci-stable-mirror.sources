@@ -1,0 +1,24 @@
+# Debian stable from ghcr.io/muqtxdir, falling back to quay.io/muqtxdir,
+# through apt-transport-oci and apt's mirror method.
+# Install as /etc/apt/sources.list.d/zarya-oci-stable.sources, in place of
+# /etc/apt/sources.list.d/debian.sources, with mirrors/*.list in /etc/apt/mirrors/.
+# Each list names one suite's tag on both registries; apt fetches from the
+# lowest priority and moves to the next for any file that fails.
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-stable.list
+Suites: stable
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-stable-updates.list
+Suites: stable-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-stable-security.list
+Suites: stable-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp

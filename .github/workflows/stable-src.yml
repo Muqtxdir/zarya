@@ -1,4 +1,4 @@
-# Mirrors debian stable source packages into ghcr.io/muqtxdir.
+# Mirrors debian stable and stable-security source packages.
 name: zarya-oci:stable-src
 
 on:
@@ -14,5 +14,7 @@ permissions:
 jobs:
   mirror:
     uses: ./.github/workflows/mirror.yml
+    secrets: inherit
     with:
-      config: stable/stable-src.yaml
+      config: stable/aaina.yml
+      sync: sources

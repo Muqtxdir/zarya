@@ -1,0 +1,4 @@
+Explanation: the apt-transport-oci package would replace the method built from v0.2.0
+Package: apt-transport-oci
+Pin: release *
+Pin-Priority: -1

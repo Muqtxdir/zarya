@@ -1,0 +1,18 @@
+# Mirrors debian stable-security binary packages into ghcr.io/muqtxdir.
+name: stable-security
+
+on:
+  schedule:
+    # every 6 hours, for security updates
+    - cron: "30 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  mirror:
+    uses: ./.github/workflows/mirror.yml
+    with:
+      config: stable/stable-security.yaml

@@ -1,5 +1,5 @@
 # Mirrors debian stable-security binary packages into ghcr.io/muqtxdir.
-name: stable-security
+name: zarya-oci:stable-security
 
 on:
   schedule:

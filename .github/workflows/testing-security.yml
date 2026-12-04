@@ -3,8 +3,8 @@ name: zarya-oci:testing-security
 
 on:
   schedule:
-    # every 6 hours, for security updates
-    - cron: "15 */6 * * *"
+    # twice a day, after the main archive's syncs
+    - cron: "40 4,16 * * *"
   workflow_dispatch:
 
 permissions:

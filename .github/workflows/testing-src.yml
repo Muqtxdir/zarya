@@ -3,8 +3,8 @@ name: zarya-oci:testing-src
 
 on:
   schedule:
-    # daily, an hour after the binary packages
-    - cron: "0 1 * * *"
+    # twice a day, 30 minutes after the binary packages
+    - cron: "20 3,15 * * *"
   workflow_dispatch:
 
 permissions:

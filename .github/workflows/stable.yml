@@ -2,8 +2,8 @@ name: zarya-oci:stable
 
 on:
   schedule:
-    # daily, 6 hours after testing, so the big syncs don't overlap
-    - cron: "0 6 * * *"
+    # twice a day, after testing
+    - cron: "50 3,15 * * *"
   workflow_dispatch:
 
 permissions:

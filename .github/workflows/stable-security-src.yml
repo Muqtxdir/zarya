@@ -3,8 +3,8 @@ name: zarya-oci:stable-security-src
 
 on:
   schedule:
-    # every 6 hours, after the security binary packages
-    - cron: "45 */6 * * *"
+    # twice a day, after the security binary packages
+    - cron: "10 5,17 * * *"
   workflow_dispatch:
 
 permissions:

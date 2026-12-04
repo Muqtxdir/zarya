@@ -3,8 +3,8 @@ name: zarya-oci:stable-security
 
 on:
   schedule:
-    # every 6 hours, for security updates
-    - cron: "30 */6 * * *"
+    # twice a day, after the main archive's syncs
+    - cron: "0 5,17 * * *"
   workflow_dispatch:
 
 permissions:

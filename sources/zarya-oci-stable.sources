@@ -1,0 +1,22 @@
+# Debian stable from ghcr.io/muqtxdir, through apt-transport-oci.
+# Install as /etc/apt/sources.list.d/zarya-oci-stable.sources, in place of
+# /etc/apt/sources.list.d/debian.sources.
+# One entry per suite: each suite is its own tag.
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:stable
+Suites: stable
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:stable-updates
+Suites: stable-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci-security:stable-security
+Suites: stable-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp

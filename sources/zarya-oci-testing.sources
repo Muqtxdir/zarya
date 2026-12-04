@@ -1,0 +1,22 @@
+# Debian testing from ghcr.io/muqtxdir, through apt-transport-oci.
+# Install as /etc/apt/sources.list.d/zarya-oci-testing.sources, in place of
+# /etc/apt/sources.list.d/debian.sources.
+# One entry per suite: each suite is its own tag.
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:testing
+Suites: testing
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:testing-updates
+Suites: testing-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci-security:testing-security
+Suites: testing-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp

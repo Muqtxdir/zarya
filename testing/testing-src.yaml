@@ -1,0 +1,18 @@
+# debian testing source packages
+ghcr.io/muqtxdir/zarya-oci-src:
+  source: https://deb.debian.org/debian
+  keyring:
+    - keyrings/debian-archive-keyring.pgp
+  types:
+    - deb-src
+  suites:
+    - testing
+    - testing-updates
+  components:
+    - main
+    - contrib
+    - non-free
+    - non-free-firmware
+  # the image builds it from a branch, and pins the package out
+  exclude-packages:
+    - apt-transport-oci

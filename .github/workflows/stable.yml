@@ -1,0 +1,17 @@
+name: zarya-oci:stable
+
+on:
+  schedule:
+    # daily, 6 hours after testing, so the big syncs don't overlap
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  mirror:
+    uses: ./.github/workflows/mirror.yml
+    with:
+      config: stable/stable.yaml

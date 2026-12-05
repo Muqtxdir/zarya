@@ -30,61 +30,13 @@ steps:
       - freedombox
       - freedombox-doc-en
       - freedombox-doc-es
-      - grub
-      - grub-cloud
-      - grub-cloud-amd64
-      - grub-cloud-arm64
-      - grub-common
-      - grub-coreboot
-      - grub-coreboot-bin
-      - grub-coreboot-dbg
-      - grub-customizer
-      - grub-efi
-      - grub-efi-amd64
-      - grub-efi-amd64-bin
-      - grub-efi-amd64-dbg
-      - grub-efi-amd64-signed
-      - grub-efi-amd64-signed-template
-      - grub-efi-amd64-unsigned
-      - grub-efi-arm64
-      - grub-efi-arm64-bin
-      - grub-efi-arm64-dbg
-      - grub-efi-arm64-signed
-      - grub-efi-arm64-signed-template
-      - grub-efi-arm64-unsigned
-      - grub-efi-ia32
-      - grub-efi-ia32-bin
-      - grub-efi-ia32-dbg
-      - grub-efi-ia32-signed
-      - grub-efi-ia32-unsigned
-      - grub-emu
-      - grub-emu-dbg
-      - grub-firmware-qemu
-      - grub-ieee1275
-      - grub-ieee1275-bin
-      - grub-ieee1275-dbg
-      - grub-imageboot
-      - grub-installer
-      - grub-invaders
-      - grub-ipxe
-      - grub-legacy
-      - grub-linuxbios
-      - grub-pc
-      - grub-pc-bin
-      - grub-pc-dbg
-      - grub-rescue-pc
-      - grub-splashimages
-      - grub-theme-breeze
-      - grub-theme-starfield
-      - grub-xen
-      - grub-xen-bin
-      - grub-xen-dbg
-      - grub-xen-host
-      - grub2
-      - grub2-common
-      - grub2-splashimages
+      - hipercontracer-all
+      - hipercontracer-collector
+      - hipercontracer-node
+      - kwartz-client
       - task-freedombox-blend
       - unattended-upgrades
+      - upgrade-system
 
   zarya-oci-security:
     action: copy

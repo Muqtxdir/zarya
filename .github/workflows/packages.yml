@@ -137,10 +137,11 @@ jobs:
           mkdir ../out
           dcmd mv "$PACKAGE"_*_"$ARCH".changes ../out/
 
+      # lintian knows only Debian's suites, not lts and latest.
       - name: lintian
         continue-on-error: true
         working-directory: out
-        run: lintian --tag-display-limit 0 ./*.changes
+        run: lintian --tag-display-limit 0 --suppress-tags bad-distribution-in-changes-file ./*.changes
 
       - uses: actions/upload-artifact@v7
         with:

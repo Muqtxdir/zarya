@@ -24,6 +24,12 @@ steps:
       - non-free-firmware
     exclude-packages: &exclude
       - apt-transport-oci
+      - base-files # replaced by zarya's
+      - debian-cloud-images-packages
+      - fbx-all
+      - freedombox
+      - freedombox-doc-en
+      - freedombox-doc-es
       - grub
       - grub-cloud
       - grub-cloud-amd64
@@ -77,6 +83,8 @@ steps:
       - grub2
       - grub2-common
       - grub2-splashimages
+      - task-freedombox-blend
+      - unattended-upgrades
 
   zarya-oci-security:
     action: copy
@@ -90,13 +98,3 @@ steps:
       - non-free
       - non-free-firmware
     exclude-packages: *exclude
-
-  zarya-packages:
-    action: create
-    suites:
-      - latest
-    components:
-      - main
-      - contrib
-      - non-free
-      - non-free-firmware

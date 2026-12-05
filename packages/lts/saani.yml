@@ -1,0 +1,21 @@
+name: zarya
+description: zarya's own packages, built from packages/lts
+contact: contact@muqtxdir.com
+keyring: ../../keyrings/zarya.pgp
+architectures:
+  - amd64
+  - arm64
+registries:
+  - ghcr.io/muqtxdir
+  - quay.io/muqtxdir
+
+steps:
+  zarya-packages:
+    action: create
+    suites:
+      - lts
+    components:
+      - main
+      - contrib
+      - non-free
+      - non-free-firmware

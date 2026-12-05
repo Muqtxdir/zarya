@@ -25,18 +25,15 @@ steps:
     exclude-packages: &exclude
       - apt-transport-oci
       - base-files # replaced by zarya's
-      - debian-cloud-images-packages
-      - fbx-all
-      - freedombox
-      - freedombox-doc-en
-      - freedombox-doc-es
-      - hipercontracer-all
-      - hipercontracer-collector
-      - hipercontracer-node
-      - kwartz-client
-      - task-freedombox-blend
-      - unattended-upgrades
-      - upgrade-system
+      - debian-edu-artwork
+      - debian-edu-artwork-ceratopsian
+      - debian-edu-artwork-emerald
+      - debian-edu-artwork-futureprototype
+      - debian-edu-artwork-homeworld
+      - debian-edu-artwork-softwaves
+      - debian-edu-artwork-spacefun
+      - debian-edu-config
+      - debian-edu-install
 
   zarya-oci-security:
     action: copy

@@ -34,6 +34,7 @@ execute_after_dh_installdirs:
 
 override_dh_auto_install:
 	install -p -m 644 etc/*      $(DESTDIR)/etc
+	install -p -m 644 apt/*      $(DESTDIR)/etc/apt/apt.conf.d
 	install -p -m 755 motd/*     $(DESTDIR)/etc/update-motd.d
 	install -p -m 644 licenses/* $(DESTDIR)/usr/share/common-licenses
 	install -p -m 644 origins/*  $(DESTDIR)/etc/dpkg/origins

@@ -1,0 +1,59 @@
+#!/usr/bin/make -f
+# zarya's base-files: the filesystem hierarchy with /usr merged, and the
+# files that name the system.
+
+include /usr/share/dpkg/architecture.mk
+
+DESTDIR = debian/base-files
+
+ifneq (,$(filter $(DEB_HOST_ARCH),amd64 loong64 mips64el ppc64 ppc64el sparc64))
+  USR_MERGE_RTLDLIB = lib64
+else ifneq (,$(filter $(DEB_HOST_ARCH),x32))
+  USR_MERGE_RTLDLIB = libx32
+endif
+USR_MERGE = bin lib sbin $(USR_MERGE_RTLDLIB)
+USR_MERGE_MULTILIB = $(filter-out $(USR_MERGE),lib32 lib64 libo32 libx32)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# postinst updates /etc/profile and /root/.profile only from a default it
+	# knows, so each must list its own checksum
+	set -e; for f in profile dot.profile; do \
+	  grep -q "$$(md5sum share/$$f | cut -d ' ' -f 1)" share/$$f.md5sums || \
+	    { echo "share/$$f.md5sums lacks the current share/$$f"; exit 1; }; \
+	done
+	set -e; { \
+	  echo "# Triggers for creating multilib aliasing symlinks on demand"; \
+	  for d in $(USR_MERGE_MULTILIB); do echo "interest-noawait /usr/$$d"; done; \
+	} > debian/triggers
+
+execute_after_dh_installdirs:
+	dh_installdirs $(foreach d,$(USR_MERGE),usr/$(d))
+
+override_dh_auto_install:
+	install -p -m 644 etc/*      $(DESTDIR)/etc
+	install -p -m 755 motd/*     $(DESTDIR)/etc/update-motd.d
+	install -p -m 644 licenses/* $(DESTDIR)/usr/share/common-licenses
+	install -p -m 644 origins/*  $(DESTDIR)/etc/dpkg/origins
+	install -p -m 644 share/*    $(DESTDIR)/usr/share/base-files
+	mv $(DESTDIR)/etc/os-release $(DESTDIR)/usr/lib/os-release
+	ln -s ../usr/lib/os-release $(DESTDIR)/etc/os-release
+
+override_dh_link:
+	dh_link -X os-release
+	# relative, which dh_link wouldn't make
+	set -e; for d in $(USR_MERGE); do ln -s usr/$$d $(DESTDIR)/$$d; done
+
+override_dh_fixperms:
+	dh_fixperms
+	cd $(DESTDIR) && chmod 755 `find . -type d`
+	cd $(DESTDIR) && chmod 1777 `cat ../1777-dirs`
+	cd $(DESTDIR) && chmod 700 root
+
+override_dh_installdeb:
+	dh_installdeb \
+	  '-DVENDORFILE=zarya' \
+	  '-DUSR_MERGE_MULTILIB=$(USR_MERGE_MULTILIB)' \
+	  '-DUSR_MERGE_RTLDLIB=$(USR_MERGE_RTLDLIB)'

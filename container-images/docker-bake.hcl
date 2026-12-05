@@ -38,7 +38,10 @@ target "default" {
   entitlements = ["security.insecure"]
   attest = ["type=provenance,disabled=true"]
 
-  tags        = ["ghcr.io/muqtxdir/zarya:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}"]
+  tags = [
+    "ghcr.io/muqtxdir/zarya:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
+    "quay.io/muqtxdir/zarya:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
+  ]
   labels      = oci_labels(release)
   annotations = [for key, value in oci_labels(release) : "manifest:${key}=${value}"]
 }

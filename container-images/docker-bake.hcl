@@ -20,8 +20,8 @@ target "default" {
   name   = "zarya-${release}"
   matrix = {
     release = [
-      "stable",
-      "testing",
+      "lts",
+      "latest",
     ]
   }
 

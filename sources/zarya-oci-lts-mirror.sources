@@ -1,0 +1,50 @@
+# zarya lts from ghcr.io/muqtxdir, falling back to quay.io/muqtxdir
+# needs mirrors/*.list in /etc/apt/mirrors/
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts.list
+Suites: lts
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts-src.list
+# Suites: lts
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts-updates.list
+Suites: lts-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts-updates-src.list
+# Suites: lts-updates
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts-security.list
+Suites: lts-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-lts-security-src.list
+# Suites: lts-security
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-packages-lts.list
+Suites: lts
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-packages-lts.list
+# Suites: lts
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp

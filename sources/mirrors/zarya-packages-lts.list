@@ -1,0 +1,2 @@
+oci://ghcr.io/muqtxdir/zarya-packages:lts	priority:1
+oci://quay.io/muqtxdir/zarya-packages:lts	priority:2

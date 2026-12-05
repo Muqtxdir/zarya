@@ -1,0 +1,49 @@
+# zarya lts from ghcr.io/muqtxdir via apt-transport-oci
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:lts
+Suites: lts
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: oci://ghcr.io/muqtxdir/zarya-oci-src:lts
+# Suites: lts
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci:lts-updates
+Suites: lts-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: oci://ghcr.io/muqtxdir/zarya-oci-src:lts-updates
+# Suites: lts-updates
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-oci-security:lts-security
+Suites: lts-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: oci://ghcr.io/muqtxdir/zarya-oci-security-src:lts-security
+# Suites: lts-security
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: oci://ghcr.io/muqtxdir/zarya-packages:lts
+Suites: lts
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: oci://ghcr.io/muqtxdir/zarya-packages:lts
+# Suites: lts
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp

@@ -1,9 +1,9 @@
-# Mirrors debian stable and stable-security binary packages.
-name: zarya-oci:stable
+# Copies debian trixie, trixie-updates and trixie-security as lts, binary packages.
+name: zarya-oci:lts
 
 on:
   schedule:
-    # twice a day, after testing
+    # twice a day, after latest
     - cron: "50 3,15 * * *"
   workflow_dispatch:
 
@@ -16,4 +16,4 @@ jobs:
     uses: ./.github/workflows/mirror.yml
     secrets: inherit
     with:
-      config: stable/aaina.yml
+      config: lts/saani.yml

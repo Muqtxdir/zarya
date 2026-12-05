@@ -4,20 +4,20 @@ on:
   workflow_call:
     inputs:
       config:
-        description: the aaina.yml to sync
+        description: the saani.yml to sync
         type: string
         required: true
-      sync:
-        description: packages or sources
+      types:
+        description: deb or deb-src
         type: string
-        default: packages
+        default: deb
 
 jobs:
   mirror:
-    name: ${{ inputs.config }} (${{ inputs.sync }})
+    name: ${{ inputs.config }} (${{ inputs.types }})
     runs-on: ubuntu-26.04
     concurrency:
-      group: mirror-${{ inputs.config }}-${{ inputs.sync }}
+      group: mirror-${{ inputs.config }}-${{ inputs.types }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
@@ -38,12 +38,15 @@ jobs:
           username: ${{ vars.QUAY_USERNAME }}
           password: ${{ secrets.QUAY_PASSWORD }}
 
-      - name: mirror with aaina
+      - name: sync with saani
         run: >-
           docker run --rm
           -v "$PWD:/work"
-          -v "$HOME/.docker:/home/aaina/.docker:ro"
-          ghcr.io/muqtxdir/aaina -c "$CONFIG" --sync "$SYNC"
+          -v "$HOME/.docker:/home/saani/.docker:ro"
+          -e SIGNING_KEY -e SIGNING_PASSPHRASE
+          ghcr.io/muqtxdir/saani sync -c "$CONFIG" --types "$TYPES"
         env:
           CONFIG: ${{ inputs.config }}
-          SYNC: ${{ inputs.sync }}
+          TYPES: ${{ inputs.types }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}

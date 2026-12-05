@@ -1,10 +1,10 @@
-# Mirrors debian testing and testing-security source packages.
-name: zarya-oci:testing-src
+# Copies debian trixie, trixie-updates and trixie-security as lts, source packages.
+name: zarya-oci:lts-src
 
 on:
   schedule:
     # twice a day, 30 minutes after the binary packages
-    - cron: "20 3,15 * * *"
+    - cron: "20 4,16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,5 +16,5 @@ jobs:
     uses: ./.github/workflows/mirror.yml
     secrets: inherit
     with:
-      config: testing/aaina.yml
-      sync: sources
+      config: lts/saani.yml
+      types: deb-src

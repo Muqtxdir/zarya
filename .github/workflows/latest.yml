@@ -1,5 +1,5 @@
-# Mirrors debian testing and testing-security binary packages.
-name: zarya-oci:testing
+# Copies debian forky, forky-updates and forky-security as latest, binary packages.
+name: zarya-oci:latest
 
 on:
   schedule:
@@ -16,4 +16,4 @@ jobs:
     uses: ./.github/workflows/mirror.yml
     secrets: inherit
     with:
-      config: testing/aaina.yml
+      config: latest/saani.yml

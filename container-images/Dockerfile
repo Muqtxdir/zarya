@@ -15,7 +15,7 @@ RUN --security=insecure \
     --mount=type=bind,target=/src \
     --mount=type=bind,from=release,target=/release \
     --mount=type=bind,from=method,source=/oci,target=/usr/lib/apt/methods/oci \
-    --mount=type=bind,source=keyrings/debian-archive-keyring.pgp,target=/usr/share/keyrings/debian-archive-keyring.pgp \
+    --mount=type=bind,source=keyrings/zarya.pgp,target=/usr/share/keyrings/zarya.pgp \
     ["mkosi", "-C", "/src/container-images", "--include", "/release", "build"]
 
 FROM scratch

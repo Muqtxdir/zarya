@@ -1,10 +1,10 @@
-# Mirrors debian stable and stable-security source packages.
-name: zarya-oci:stable-src
+# Copies debian forky, forky-updates and forky-security as latest, source packages.
+name: zarya-oci:latest-src
 
 on:
   schedule:
     # twice a day, 30 minutes after the binary packages
-    - cron: "20 4,16 * * *"
+    - cron: "20 3,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,5 +16,5 @@ jobs:
     uses: ./.github/workflows/mirror.yml
     secrets: inherit
     with:
-      config: stable/aaina.yml
-      sync: sources
+      config: latest/saani.yml
+      types: deb-src

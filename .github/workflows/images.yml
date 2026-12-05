@@ -27,7 +27,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - id: matrix
+      - name: list bake targets
+        id: matrix
         uses: docker/bake-action/subaction/matrix@v7
         with:
           workdir: container-images
@@ -46,17 +47,27 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: docker/setup-buildx-action@v4
+      - name: set up buildx
+        uses: docker/setup-buildx-action@v4
         with:
           buildkitd-flags: --allow-insecure-entitlement security.insecure
 
-      - uses: docker/login-action@v4
+      - name: log in to ghcr registry
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/bake-action@v7
+      - name: log in to quay registry
+        uses: docker/login-action@v4
+        with:
+          registry: quay.io
+          username: ${{ vars.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
+
+      - name: build and push image
+        uses: docker/bake-action@v7
         with:
           source: container-images
           targets: ${{ matrix.target }}
@@ -72,17 +83,26 @@ jobs:
         include: ${{ fromJson(needs.prepare.outputs.targets) }}
     runs-on: ubuntu-slim
     steps:
-      - uses: oras-project/setup-oras@v2.0.3
+      - name: set up oras
+        uses: oras-project/setup-oras@v2.0.3
 
-      - run: oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
+      - name: log in to ghcr and quay registries
+        run: |
+          oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
+          oras login quay.io --username "$QUAY_USERNAME" --password-stdin <<< "$QUAY_PASSWORD"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          QUAY_USERNAME: ${{ vars.QUAY_USERNAME }}
+          QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
 
-      - run: |
+      - name: create multi-arch manifest
+        run: |
           release="${TARGET#zarya-}"
-          oras manifest index create "ghcr.io/muqtxdir/zarya:$release" "$release-amd64" "$release-arm64" \
-            --annotation "org.opencontainers.image.description=zarya, with every package from ghcr.io/muqtxdir/zarya-oci." \
-            --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya" \
-            --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
+          for registry in ghcr.io quay.io; do
+            oras manifest index create "$registry/muqtxdir/zarya:$release" "$release-amd64" "$release-arm64" \
+              --annotation "org.opencontainers.image.description=zarya, with every package from ghcr.io/muqtxdir/zarya-oci." \
+              --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya" \
+              --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
+          done
         env:
           TARGET: ${{ matrix.target }}

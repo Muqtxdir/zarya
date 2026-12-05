@@ -37,7 +37,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=tmpfs,target=/var/log <<-EOT
     apt-get update
     apt-get install -y --no-install-recommends \
-        build-essential ca-certificates debhelper devscripts git tini
+        build-essential debhelper devscripts equivs pkgconf \
+        lintian eatmydata ca-certificates git apt-utils tini
 EOT
 
 ENTRYPOINT ["tini", "--"]

@@ -32,6 +32,7 @@ jobs:
         uses: docker/bake-action/subaction/matrix@v7
         with:
           workdir: container-images
+          fields: labels
 
   build:
     name: build (${{ matrix.target }}, ${{ matrix.arch }})
@@ -97,12 +98,13 @@ jobs:
 
       - name: create multi-arch manifest
         run: |
-          release="${TARGET#zarya-}"
           for registry in ghcr.io quay.io; do
-            oras manifest index create "$registry/muqtxdir/zarya:$release" "$release-amd64" "$release-arm64" \
-              --annotation "org.opencontainers.image.description=zarya, with every package from ghcr.io/muqtxdir/zarya-oci." \
+            oras manifest index create "$registry/muqtxdir/$IMAGE:$RELEASE" "$RELEASE-amd64" "$RELEASE-arm64" \
+              --annotation "org.opencontainers.image.description=$DESCRIPTION" \
               --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya" \
               --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
           done
         env:
-          TARGET: ${{ matrix.target }}
+          IMAGE: ${{ matrix.labels['org.opencontainers.image.title'] }}
+          RELEASE: ${{ matrix.labels['org.opencontainers.image.version'] }}
+          DESCRIPTION: ${{ matrix.labels['org.opencontainers.image.description'] }}

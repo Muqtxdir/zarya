@@ -18,7 +18,7 @@ RUN --security=insecure \
     --mount=type=bind,source=keyrings/zarya.pgp,target=/usr/share/keyrings/zarya.pgp \
     ["mkosi", "-C", "/src/container-images", "--include", "/release", "build"]
 
-FROM scratch
+FROM scratch AS base
 
 COPY --link --from=rootfs /out/rootfs/ /
 
@@ -26,4 +26,19 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 STOPSIGNAL SIGTERM
 
+CMD ["/bin/bash"]
+
+FROM base AS builder
+
+SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    --mount=type=tmpfs,target=/var/log <<-EOT
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential ca-certificates debhelper devscripts git tini
+EOT
+
+ENTRYPOINT ["tini", "--"]
 CMD ["/bin/bash"]

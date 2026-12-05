@@ -1,11 +1,18 @@
 variable "GITHUB_SHA" { default = "" }
 
+variable "IMAGES" {
+  default = {
+    base    = { name = "zarya", description = "zarya, with every package from ghcr.io/muqtxdir/zarya-oci." }
+    builder = { name = "zarya-builder", description = "zarya with debian's package build tools, for building zarya's own packages." }
+  }
+}
+
 function "oci_labels" {
-  params = [release]
+  params = [variant, release]
   result = {
     for key, value in {
-      "org.opencontainers.image.title"       = "zarya"
-      "org.opencontainers.image.description" = "zarya, with every package from ghcr.io/muqtxdir/zarya-oci."
+      "org.opencontainers.image.title"       = IMAGES[variant].name
+      "org.opencontainers.image.description" = IMAGES[variant].description
       "org.opencontainers.image.version"     = release
       "org.opencontainers.image.url"         = "https://github.com/Muqtxdir/zarya"
       "org.opencontainers.image.source"      = "https://github.com/Muqtxdir/zarya"
@@ -16,9 +23,11 @@ function "oci_labels" {
   }
 }
 
+# named <image>-<release>, e.g. zarya-lts and zarya-builder-lts
 target "default" {
-  name   = "zarya-${release}"
+  name   = "${IMAGES[variant].name}-${release}"
   matrix = {
+    variant = ["base", "builder"]
     release = [
       "lts",
       "latest",
@@ -27,6 +36,7 @@ target "default" {
 
   context    = ".."
   dockerfile = "container-images/Dockerfile"
+  target     = variant
   contexts = {
     mkosi-image       = "docker-image://ghcr.io/slipstage/images/mkosi:latest"
     apt-transport-oci = "https://github.com/Muqtxdir/apt-transport-oci.git#fix/mirror-sources"
@@ -39,9 +49,9 @@ target "default" {
   attest = ["type=provenance,disabled=true"]
 
   tags = [
-    "ghcr.io/muqtxdir/zarya:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
-    "quay.io/muqtxdir/zarya:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
+    "ghcr.io/muqtxdir/${IMAGES[variant].name}:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
+    "quay.io/muqtxdir/${IMAGES[variant].name}:${release}-${split("/", BAKE_LOCAL_PLATFORM)[1]}",
   ]
-  labels      = oci_labels(release)
-  annotations = [for key, value in oci_labels(release) : "manifest:${key}=${value}"]
+  labels      = oci_labels(variant, release)
+  annotations = [for key, value in oci_labels(variant, release) : "manifest:${key}=${value}"]
 }

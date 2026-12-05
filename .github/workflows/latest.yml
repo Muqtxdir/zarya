@@ -1,4 +1,4 @@
-# Copies debian forky, forky-updates and forky-security as latest, binary packages.
+# Copies debian testing, testing-updates and testing-security as latest: binary packages.
 name: zarya-oci:latest
 
 on:

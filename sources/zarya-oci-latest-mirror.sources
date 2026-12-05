@@ -1,0 +1,50 @@
+# zarya latest from ghcr.io/muqtxdir, falling back to quay.io/muqtxdir
+# needs mirrors/*.list in /etc/apt/mirrors/
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest.list
+Suites: latest
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest-src.list
+# Suites: latest
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest-updates.list
+Suites: latest-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest-updates-src.list
+# Suites: latest-updates
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest-security.list
+Suites: latest-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-oci-latest-security-src.list
+# Suites: latest-security
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp
+
+Types: deb
+URIs: mirror+file:/etc/apt/mirrors/zarya-packages-latest.list
+Suites: latest
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/zarya.pgp
+
+# Types: deb-src
+# URIs: mirror+file:/etc/apt/mirrors/zarya-packages-latest.list
+# Suites: latest
+# Components: main contrib non-free non-free-firmware
+# Signed-By: /usr/share/keyrings/zarya.pgp

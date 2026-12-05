@@ -1,4 +1,4 @@
-# Copies debian trixie, trixie-updates and trixie-security as lts, binary packages.
+# Copies debian stable, stable-updates and stable-security as lts: binary packages.
 name: zarya-oci:lts
 
 on:

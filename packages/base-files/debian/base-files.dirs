@@ -1,6 +1,7 @@
 boot
 dev
 etc
+etc/apt/apt.conf.d
 etc/default
 etc/dpkg/origins
 etc/profile.d

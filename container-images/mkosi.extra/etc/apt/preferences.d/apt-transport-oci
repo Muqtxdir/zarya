@@ -1,4 +1,0 @@
-Explanation: the apt-transport-oci package would replace the method built from fix/mirror-sources
-Package: apt-transport-oci
-Pin: release *
-Pin-Priority: -1

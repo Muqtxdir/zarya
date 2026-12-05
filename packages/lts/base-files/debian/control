@@ -1,0 +1,26 @@
+Source: base-files
+Section: admin
+Priority: required
+Maintainer: Muqtxdir <contact@muqtxdir.com>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13)
+Rules-Requires-Root: no
+Homepage: https://github.com/Muqtxdir/zarya
+Vcs-Browser: https://github.com/Muqtxdir/zarya/tree/main/packages
+Vcs-Git: https://github.com/Muqtxdir/zarya.git
+
+Package: base-files
+Architecture: any
+Multi-Arch: foreign
+Essential: yes
+Priority: required
+Pre-Depends: awk
+Depends: ${misc:Depends}
+Provides: base, usr-is-merged
+Replaces: base, miscutils, dpkg (<= 1.15.0)
+Breaks: debian-security-support (<< 2019.04.25), initscripts (<< 2.88dsf-13.3), sendfile (<< 2.1b.20080616-5.2~)
+Description: zarya base system miscellaneous files
+ The basic filesystem hierarchy of a zarya system, with /usr merged, and
+ the files that name it: os-release, issue, motd and dpkg's vendor
+ origins. Also the default shell profiles, and the text of several common
+ licenses.

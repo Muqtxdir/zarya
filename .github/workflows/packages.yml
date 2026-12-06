@@ -19,185 +19,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  source:
-    name: source (${{ matrix.suite }}, ${{ matrix.package }})
-    runs-on: ubuntu-26.04
+  build:
     strategy:
       fail-fast: false
       matrix:
-        suite: &suites
-          - lts
-          - latest
-        package: &packages
-          - base-files
-    container:
-      image: ghcr.io/muqtxdir/zarya-builder:${{ matrix.suite }}
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
+        suite: [lts, latest]
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-build.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/base-files
+      suite: ${{ matrix.suite }}
 
-    env:
-      SUITE: ${{ matrix.suite }}
-      PACKAGE: ${{ matrix.package }}
-      DEBEMAIL: Muqtxdir <contact@muqtxdir.com>
-
-    defaults:
-      run:
-        shell: bash -euo pipefail {0}
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      # latest's packages link to lts's files, which a source tarball can't hold.
-      - name: copy the source, following links
-        run: |
-          mkdir build
-          cp -rL "packages/$SUITE/$PACKAGE" "build/$PACKAGE"
-
-      # The build time is the version, so each build upgrades the last.
-      - name: add a changelog entry
-        working-directory: build/${{ matrix.package }}
-        run: >-
-          dch --newversion "$(date -u +%Y%m%d.%H%M)+$SUITE"
-          --distribution "$SUITE" --force-distribution
-          "Built from $GITHUB_SHA."
-
-      - name: build the source package
-        working-directory: build/${{ matrix.package }}
-        run: dpkg-buildpackage -S -us -uc -d
-
-      # Only the files the .changes names.
-      - name: collect the upload
-        working-directory: build
-        run: |
-          mkdir ../out
-          dcmd mv "$PACKAGE"_*_source.changes ../out/
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.suite }}-source-${{ matrix.package }}
-          path: out/
-          if-no-files-found: error
-
-  # Each architecture on its own runner, from the source package above.
-  binary:
-    name: ${{ matrix.arch }} (${{ matrix.suite }}, ${{ matrix.package }})
-    needs: source
-    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: *suites
-        package: *packages
-        arch: [amd64, arm64]
-    container:
-      image: ghcr.io/muqtxdir/zarya-builder:${{ matrix.suite }}
-      credentials:
-        username: ${{ github.actor }}
-        password: ${{ secrets.GITHUB_TOKEN }}
-
-    env:
-      PACKAGE: ${{ matrix.package }}
-      ARCH: ${{ matrix.arch }}
-
-    defaults:
-      run:
-        shell: bash -euo pipefail {0}
-
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: ${{ matrix.suite }}-source-${{ matrix.package }}
-          path: src
-
-      - name: unpack the source package
-        run: |
-          mkdir build
-          dpkg-source -x src/*.dsc "build/$PACKAGE"
-
-      - name: refresh apt lists
-        run: apt-get update
-
-      # Outside build/, so what mk-build-deps leaves stays out of the upload.
-      - name: install build dependencies
-        run: eatmydata mk-build-deps -ir -t "apt-get -y --no-install-recommends" "build/$PACKAGE/debian/control"
-
-      # Architecture: all packages are built once, on amd64.
-      - name: build
-        working-directory: build/${{ matrix.package }}
-        env:
-          BINARIES: ${{ matrix.arch == 'amd64' && '-b' || '-B' }}
-        run: eatmydata dpkg-buildpackage -us -uc "$BINARIES"
-
-      - name: collect the upload
-        working-directory: build
-        run: |
-          mkdir ../out
-          dcmd mv "$PACKAGE"_*_"$ARCH".changes ../out/
-
-      # lintian knows only Debian's suites, not lts and latest.
-      - name: lintian
-        continue-on-error: true
-        working-directory: out
-        run: lintian --tag-display-limit 0 --suppress-tags bad-distribution-in-changes-file ./*.changes
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.suite }}-${{ matrix.arch }}-${{ matrix.package }}
-          path: out/
-          if-no-files-found: error
-
-  # Once every package built, so a suite never gets half a change.
+  # once both architectures built
   publish:
-    name: publish (${{ matrix.suite }})
-    needs: binary
-    runs-on: ubuntu-26.04
+    needs: build
     strategy:
       fail-fast: false
       matrix:
-        suite: *suites
-    env:
-      SUITE: ${{ matrix.suite }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+        suite: [lts, latest]
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-publish.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/base-files
+      suite: ${{ matrix.suite }}
+      config: packages/${{ matrix.suite }}/saani.yml
+    secrets:
+      quay-username: ${{ vars.QUAY_USERNAME }}
+      quay-password: ${{ secrets.QUAY_PASSWORD }}
+      signing-key: ${{ secrets.SIGNING_KEY }}
+      signing-passphrase: ${{ secrets.SIGNING_PASSPHRASE }}
 
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: ${{ matrix.suite }}-*
-          merge-multiple: true
-          path: out
-
-      - name: log in to ghcr registry
-        uses: docker/login-action@v4
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: log in to quay registry
-        uses: docker/login-action@v4
-        with:
-          registry: quay.io
-          username: ${{ vars.QUAY_USERNAME }}
-          password: ${{ secrets.QUAY_PASSWORD }}
-
-      # One upload per package: its source, amd64 and arm64 together.
-      - name: merge each package's uploads
-        run: >-
-          docker run --rm -v "$PWD/out:/out" -w /out ghcr.io/muqtxdir/zarya-builder:"$SUITE"
-          bash -c 'for s in *_source.changes; do mergechanges -f "$s" "${s%_source.changes}"_{amd64,arm64}.changes; done'
-
-      - name: publish with saani
-        run: >-
-          docker run --rm
-          -v "$PWD:/work"
-          -v "$HOME/.docker:/home/saani/.docker:ro"
-          -e SIGNING_KEY -e SIGNING_PASSPHRASE
-          ghcr.io/muqtxdir/saani publish -c "packages/$SUITE/saani.yml" out/*_multi.changes
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+  # only what was published gets a release
+  release:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lts, latest]
+    permissions:
+      contents: write
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-release.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/base-files
+      suite: ${{ matrix.suite }}

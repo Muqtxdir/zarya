@@ -1,9 +1,8 @@
 PRETTY_NAME="zarya latest"
 NAME="zarya"
-VERSION_CODENAME=latest
+VERSION_CODENAME=forky
 ID=zarya
 ID_LIKE=debian
-DEBIAN_CODENAME=forky
 HOME_URL="https://github.com/Muqtxdir/zarya"
 SUPPORT_URL="https://github.com/Muqtxdir/zarya/discussions"
 BUG_REPORT_URL="https://github.com/Muqtxdir/zarya/issues"

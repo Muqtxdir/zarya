@@ -1,5 +1,7 @@
 // zarya's own packages, alongside the copied suites that Debian's
-// 50unattended-upgrades already matches by codename.
+// 50unattended-upgrades already matches by codename. zarya-packages is named
+// after its suite, so match that; a machine has only one of the two.
 Unattended-Upgrade::Origins-Pattern {
-        "origin=zarya,codename=${distro_codename}";
+        "origin=zarya,archive=lts";
+        "origin=zarya,archive=latest";
 };

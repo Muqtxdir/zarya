@@ -1,9 +1,8 @@
 PRETTY_NAME="zarya LTS"
 NAME="zarya"
-VERSION_CODENAME=lts
+VERSION_CODENAME=trixie
 ID=zarya
 ID_LIKE=debian
-DEBIAN_CODENAME=trixie
 HOME_URL="https://github.com/Muqtxdir/zarya"
 SUPPORT_URL="https://github.com/Muqtxdir/zarya/discussions"
 BUG_REPORT_URL="https://github.com/Muqtxdir/zarya/issues"

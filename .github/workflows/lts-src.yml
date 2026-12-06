@@ -1,10 +1,9 @@
-# Copies debian stable, stable-updates and stable-security as lts: source packages.
+# debian stable as lts: source packages
 name: zarya-oci:lts-src
 
 on:
   schedule:
-    # twice a day, 30 minutes after the binary packages
-    - cron: "20 4,16 * * *"
+    - cron: "20 4,10,16,22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,4 +16,5 @@ jobs:
     secrets: inherit
     with:
       config: lts/saani.yml
+      step: zarya-oci
       types: deb-src

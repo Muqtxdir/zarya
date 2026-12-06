@@ -1,0 +1,28 @@
+# debian security updates for lts and latest, every hour
+name: zarya-oci-security
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  lts:
+    uses: ./.github/workflows/mirror.yml
+    secrets: inherit
+    with:
+      config: lts/saani.yml
+      step: zarya-oci-security
+      types: all
+
+  latest:
+    uses: ./.github/workflows/mirror.yml
+    secrets: inherit
+    with:
+      config: latest/saani.yml
+      step: zarya-oci-security
+      types: all

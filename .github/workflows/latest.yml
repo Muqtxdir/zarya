@@ -1,10 +1,9 @@
-# Copies debian testing, testing-updates and testing-security as latest: binary packages.
+# debian testing as latest, after each Debian archive update
 name: zarya-oci:latest
 
 on:
   schedule:
-    # twice a day, after Debian's 02:15 and 14:15 UTC publishes
-    - cron: "50 2,14 * * *"
+    - cron: "50 2,8,14,20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,3 +16,4 @@ jobs:
     secrets: inherit
     with:
       config: latest/saani.yml
+      step: zarya-oci

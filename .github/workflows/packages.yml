@@ -42,8 +42,13 @@ jobs:
       suite: ${{ matrix.suite }}
       config: packages/${{ matrix.suite }}/saani.yml
     secrets:
-      quay-username: ${{ vars.QUAY_USERNAME }}
-      quay-password: ${{ secrets.QUAY_PASSWORD }}
+      registry-auth: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        - registry: quay.io
+          username: ${{ vars.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
       signing-key: ${{ secrets.SIGNING_KEY }}
       signing-passphrase: ${{ secrets.SIGNING_PASSPHRASE }}
 

@@ -11,10 +11,19 @@ permissions:
   packages: write
 
 jobs:
-  mirror:
-    uses: ./.github/workflows/mirror.yml
-    secrets: inherit
+  sync:
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-sync.yml@main
     with:
       config: latest/saani.yml
       step: zarya-oci
       types: deb-src
+    secrets:
+      registry-auth: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        - registry: quay.io
+          username: ${{ vars.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
+      signing-key: ${{ secrets.SIGNING_KEY }}
+      signing-passphrase: ${{ secrets.SIGNING_PASSPHRASE }}

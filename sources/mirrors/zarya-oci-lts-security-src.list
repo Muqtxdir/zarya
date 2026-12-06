@@ -1,2 +1,2 @@
 oci://ghcr.io/muqtxdir/zarya-oci-security-src:lts-security	priority:1
-oci://quay.io/muqtxdir/zarya-oci-security-src:lts-security	priority:2
+oci://quay.io/muqtxdir/zarya-oci-security-src:lts-security	priority:1

@@ -1,4 +1,4 @@
-# zarya latest from ghcr.io/muqtxdir, falling back to quay.io/muqtxdir
+# zarya latest from ghcr.io/muqtxdir and quay.io/muqtxdir, spread evenly, each the fallback of the other
 # needs mirrors/*.list in /etc/apt/mirrors/
 
 Types: deb

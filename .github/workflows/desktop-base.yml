@@ -1,0 +1,69 @@
+# Builds desktop-base, which is only Architecture all, from packages/<suite>/desktop-base and publishes it to zarya-packages.
+name: desktop-base
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/*/desktop-base/**
+      - .github/workflows/desktop-base.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# One at a time, so versions publish in the order they were built.
+concurrency:
+  group: desktop-base
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lts, latest]
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-build.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/desktop-base
+      suite: ${{ matrix.suite }}
+      arm64: false
+
+  # once built
+  publish:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lts, latest]
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-publish.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/desktop-base
+      suite: ${{ matrix.suite }}
+      config: packages/${{ matrix.suite }}/saani.yml
+      arm64: false
+    secrets:
+      registry-auth: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        - registry: quay.io
+          username: ${{ vars.QUAY_USERNAME }}
+          password: ${{ secrets.QUAY_PASSWORD }}
+      signing-key: ${{ secrets.SIGNING_KEY }}
+      signing-passphrase: ${{ secrets.SIGNING_PASSPHRASE }}
+
+  # only what was published gets a release
+  release:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [lts, latest]
+    permissions:
+      contents: write
+    uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-release.yml@main
+    with:
+      path: packages/${{ matrix.suite }}/desktop-base
+      suite: ${{ matrix.suite }}

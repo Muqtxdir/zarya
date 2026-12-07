@@ -1,0 +1,36 @@
+# the wallpapers are in /usr/share/wallpapers; each desktop's own path links there
+# desktop-base: blue is the default
+usr/share/wallpapers/blue usr/share/desktop-base/zarya-theme/wallpaper
+usr/share/wallpapers/blue usr/share/desktop-base/zarya-theme/lockscreen
+# blue: KDE Plasma, then GNOME
+usr/share/wallpapers/blue-light.jxl usr/share/wallpapers/blue/contents/images/4000x4000.jxl
+usr/share/wallpapers/blue-dark.jxl usr/share/wallpapers/blue/contents/images_dark/4000x4000.jxl
+usr/share/wallpapers/blue-light.jxl usr/share/backgrounds/zarya/blue-light.jxl
+usr/share/wallpapers/blue-dark.jxl usr/share/backgrounds/zarya/blue-dark.jxl
+# green: KDE Plasma, then GNOME
+usr/share/wallpapers/green-light.jxl usr/share/wallpapers/green/contents/images/4000x4000.jxl
+usr/share/wallpapers/green-dark.jxl usr/share/wallpapers/green/contents/images_dark/4000x4000.jxl
+usr/share/wallpapers/green-light.jxl usr/share/backgrounds/zarya/green-light.jxl
+usr/share/wallpapers/green-dark.jxl usr/share/backgrounds/zarya/green-dark.jxl
+# orange: KDE Plasma, then GNOME
+usr/share/wallpapers/orange-light.jxl usr/share/wallpapers/orange/contents/images/4000x4000.jxl
+usr/share/wallpapers/orange-dark.jxl usr/share/wallpapers/orange/contents/images_dark/4000x4000.jxl
+usr/share/wallpapers/orange-light.jxl usr/share/backgrounds/zarya/orange-light.jxl
+usr/share/wallpapers/orange-dark.jxl usr/share/backgrounds/zarya/orange-dark.jxl
+# purple: KDE Plasma, then GNOME
+usr/share/wallpapers/purple-light.jxl usr/share/wallpapers/purple/contents/images/4000x4000.jxl
+usr/share/wallpapers/purple-dark.jxl usr/share/wallpapers/purple/contents/images_dark/4000x4000.jxl
+usr/share/wallpapers/purple-light.jxl usr/share/backgrounds/zarya/purple-light.jxl
+usr/share/wallpapers/purple-dark.jxl usr/share/backgrounds/zarya/purple-dark.jxl
+# grey: KDE Plasma, then GNOME
+usr/share/wallpapers/grey-light.jxl usr/share/wallpapers/grey/contents/images/4000x4000.jxl
+usr/share/wallpapers/grey-dark.jxl usr/share/wallpapers/grey/contents/images_dark/4000x4000.jxl
+usr/share/wallpapers/grey-light.jxl usr/share/backgrounds/zarya/grey-light.jxl
+usr/share/wallpapers/grey-dark.jxl usr/share/backgrounds/zarya/grey-dark.jxl
+# no version number in the logo: the "version" logo is the text logo
+usr/share/desktop-base/debian-logos/logo-text.svg usr/share/desktop-base/debian-logos/logo-text-version.svg
+usr/share/desktop-base/debian-logos/logo-text-64.png usr/share/desktop-base/debian-logos/logo-text-version-64.png
+usr/share/desktop-base/debian-logos/logo-text-128.png usr/share/desktop-base/debian-logos/logo-text-version-128.png
+usr/share/desktop-base/debian-logos/logo-text-256.png usr/share/desktop-base/debian-logos/logo-text-version-256.png
+# the wallpaper by its older name
+usr/share/images/desktop-base/desktop-background usr/share/images/desktop-base/default

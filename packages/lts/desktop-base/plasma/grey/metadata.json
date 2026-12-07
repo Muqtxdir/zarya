@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Name": "Grey",
+        "Id": "grey",
+        "Authors": [{ "Name": "Microsoft Design" }],
+        "Website": "https://microsoft.design/wallpapers/"
+    }
+}

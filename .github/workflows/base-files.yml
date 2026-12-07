@@ -1,12 +1,12 @@
-# Builds zarya's own packages from packages/<suite> and publishes them to zarya-packages.
-name: zarya-packages
+# Builds base-files from packages/<suite>/base-files and publishes it to zarya-packages.
+name: base-files
 
 on:
   push:
     branches: [main]
     paths:
-      - packages/**
-      - .github/workflows/packages.yml
+      - packages/*/base-files/**
+      - .github/workflows/base-files.yml
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ permissions:
 
 # One at a time, so versions publish in the order they were built.
 concurrency:
-  group: zarya-packages
+  group: base-files
   cancel-in-progress: false
 
 jobs:

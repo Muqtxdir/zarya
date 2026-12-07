@@ -1,0 +1,10 @@
+wallpapers/*            usr/share/wallpapers
+plasma/*                usr/share/wallpapers
+gnome/zarya.xml         usr/share/gnome-background-properties
+logos/*                 usr/share/desktop-base/debian-logos
+icons/*                 usr/share/icons/desktop-base
+login/*                 usr/share/desktop-base/zarya-theme/login
+grub/background.png     usr/share/desktop-base/zarya-theme/grub
+grub/grub_background.sh usr/share/desktop-base
+xdg/*                   etc/xdg
+kf5-settings/*          usr/share/desktop-base/kf5-settings

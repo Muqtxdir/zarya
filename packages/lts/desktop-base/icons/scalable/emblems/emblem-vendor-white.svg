@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="40 40 200 200">
+<g stroke-linecap="round" stroke-linejoin="round">
+  <polygon points="140,50.4 217.59,95.2 217.59,184.8 140,229.6 62.41,184.8 62.41,95.2" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <path d="M62.41 95.2 140 140M217.59 95.2 140 140M140 229.6V140" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="140,74.9 196.99,107.8 196.99,173.6 140,206.5 83.01,173.6 83.01,107.8" fill="none"/>
+  <polygon points="140,74.9 196.99,107.8 140,140.7 83.01,107.8" fill="#ffffff" opacity=".1"/>
+  <polygon points="140,74.9 196.99,107.8 140,140.7 83.01,107.8" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="83.01,107.8 140,140.7 140,206.5 83.01,173.6" fill="#ffffff" opacity=".2"/>
+  <polygon points="83.01,107.8 140,140.7 140,206.5 83.01,173.6" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="140,140.7 196.99,107.8 196.99,173.6 140,206.5" fill="#ffffff" opacity=".35"/>
+  <polygon points="140,140.7 196.99,107.8 196.99,173.6 140,206.5" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="140,99.4 175.77,120.05 140,140.7 104.23,120.05" fill="none"/>
+  <polygon points="140,99.4 175.77,120.05 140,140.7 104.23,120.05" fill="#ffffff" opacity=".35"/>
+  <polygon points="140,99.4 175.77,120.05 140,140.7 104.23,120.05" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="104.23,120.05 140,140.7 140,182 104.23,161.35" fill="none"/>
+  <polygon points="104.23,120.05 140,140.7 140,182 104.23,161.35" fill="#ffffff" opacity=".8"/>
+  <polygon points="104.23,120.05 140,140.7 140,182 104.23,161.35" fill="none" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="140,140.7 175.77,120.05 175.77,161.35 140,182" fill="#ffffff" stroke="#ffffff" stroke-width="0.75"/>
+  <polygon points="140,50.4 217.59,95.2 217.59,184.8 140,229.6 62.41,184.8 62.41,95.2" fill="none" stroke="#ffffff" stroke-width="2"/>
+</g>
+</svg>

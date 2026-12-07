@@ -1,12 +1,12 @@
-# Builds zarya's own packages from packages and publishes them to zarya-packages.
-name: zarya-packages
+# Builds desktop-base, which is only Architecture all, from packages/desktop-base and publishes it to zarya-packages.
+name: desktop-base
 
 on:
   push:
     branches: [main]
     paths:
-      - packages/**
-      - .github/workflows/packages.yml
+      - packages/desktop-base/**
+      - .github/workflows/desktop-base.yml
   workflow_dispatch:
 
 permissions:
@@ -15,24 +15,26 @@ permissions:
 
 # One at a time, so versions publish in the order they were built.
 concurrency:
-  group: zarya-packages
+  group: desktop-base
   cancel-in-progress: false
 
 jobs:
   build:
     uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-build.yml@main
     with:
-      path: packages/base-files
+      path: packages/desktop-base
       suite: latest
+      arm64: false
 
-  # once both architectures built
+  # once built
   publish:
     needs: build
     uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-publish.yml@main
     with:
-      path: packages/base-files
+      path: packages/desktop-base
       suite: latest
       config: packages/saani.yml
+      arm64: false
     secrets:
       registry-auth: |
         - registry: ghcr.io
@@ -51,5 +53,5 @@ jobs:
       contents: write
     uses: Muqtxdir/gh-ci/.github/workflows/zarya-deb-release.yml@main
     with:
-      path: packages/base-files
+      path: packages/desktop-base
       suite: latest

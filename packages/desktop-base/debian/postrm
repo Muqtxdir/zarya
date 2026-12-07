@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# grub's colours go with the package
+if [ "$1" = remove ] && command -v update-grub >/dev/null && [ -e /boot/grub/grub.cfg ]; then
+    update-grub || true
+fi
+
+#DEBHELPER#

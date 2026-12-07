@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper>
+    <name>Blue</name>
+    <filename>/usr/share/backgrounds/zarya/blue-light.jxl</filename>
+    <filename-dark>/usr/share/backgrounds/zarya/blue-dark.jxl</filename-dark>
+    <options>zoom</options>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Green</name>
+    <filename>/usr/share/backgrounds/zarya/green-light.jxl</filename>
+    <filename-dark>/usr/share/backgrounds/zarya/green-dark.jxl</filename-dark>
+    <options>zoom</options>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Orange</name>
+    <filename>/usr/share/backgrounds/zarya/orange-light.jxl</filename>
+    <filename-dark>/usr/share/backgrounds/zarya/orange-dark.jxl</filename-dark>
+    <options>zoom</options>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Purple</name>
+    <filename>/usr/share/backgrounds/zarya/purple-light.jxl</filename>
+    <filename-dark>/usr/share/backgrounds/zarya/purple-dark.jxl</filename-dark>
+    <options>zoom</options>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper>
+    <name>Grey</name>
+    <filename>/usr/share/backgrounds/zarya/grey-light.jxl</filename>
+    <filename-dark>/usr/share/backgrounds/zarya/grey-dark.jxl</filename-dark>
+    <options>zoom</options>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+</wallpapers>

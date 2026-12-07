@@ -26,6 +26,7 @@ steps:
       - apt-transport-oci
       - base-files # replaced by zarya's
       - debian-edu-artwork
+      - desktop-base # replaced by zarya's
       - debian-edu-artwork-ceratopsian
       - debian-edu-artwork-emerald
       - debian-edu-artwork-futureprototype

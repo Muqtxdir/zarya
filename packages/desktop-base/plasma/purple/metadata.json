@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Name": "Purple",
+        "Id": "purple",
+        "Authors": [{ "Name": "Microsoft Design" }],
+        "Website": "https://microsoft.design/wallpapers/"
+    }
+}

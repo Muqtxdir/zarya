@@ -1,0 +1,13 @@
+enable home.mount
+
+# networkmanager only: systemd's own preset turns on networkd next to it,
+# so boot would wait on two wait-online services
+enable NetworkManager.service
+enable NetworkManager-wait-online.service
+disable systemd-networkd*
+
+# resolved for dns, networkmanager hands it the servers it gets
+enable systemd-resolved.service
+
+# dbus-broker for the system bus, debian leaves it off by default
+enable dbus-broker.service

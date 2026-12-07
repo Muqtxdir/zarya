@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+. /etc/os-release
+echo "$ID" > /etc/kernel/entry-token
+
+export KERNEL_INSTALL_BYPASS=0 SYSTEMD_RELAX_ESP_CHECKS=1 BOOT_ROOT=/efi
+mkdir -p /efi
+bootctl install --esp-path=/efi --no-variables --random-seed=no
+kernel-install add-all
+ls /efi/EFI/Linux/*.efi

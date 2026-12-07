@@ -1,0 +1,1 @@
+rw quiet splash systemd.firstboot=off

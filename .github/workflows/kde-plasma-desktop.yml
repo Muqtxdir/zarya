@@ -67,10 +67,12 @@ jobs:
       - name: push disk
         working-directory: desktop-images/mkosi.output
         run: |
+          # --artifact-platform's config has no rootfs, and quay answers 500 to an index over such manifests
+          printf '{"architecture":"%s","os":"linux","rootfs":{"type":"layers","diff_ids":[]}}' "$ARCH" > "$RUNNER_TEMP/config.json"
           for image in "$GHCR_IMAGE" "$QUAY_IMAGE"; do
             oras push "$image:$RELEASE-$ARCH" \
               --artifact-type application/vnd.zarya.disk.raw \
-              --artifact-platform "linux/$ARCH" \
+              --config "$RUNNER_TEMP/config.json:application/vnd.oci.image.config.v1+json" \
               --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya" \
               --annotation "org.opencontainers.image.revision=$GITHUB_SHA" \
               "zarya-plasma-$RELEASE.raw.zst:application/zstd"
@@ -126,7 +128,7 @@ jobs:
           QUAY_USERNAME: ${{ vars.QUAY_USERNAME }}
           QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
 
-      # oras reads each disk's platform from what --artifact-platform set
+      # oras reads each disk's platform from its config
       - name: push index
         run: |
           for image in "$GHCR_IMAGE" "$QUAY_IMAGE"; do

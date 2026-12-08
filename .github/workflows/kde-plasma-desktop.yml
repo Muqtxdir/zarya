@@ -1,4 +1,4 @@
-# Builds zarya's KDE Plasma disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop.
+# Builds zarya's KDE Plasma disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop and quay.io/muqtxdir/zarya-os/kde-plasma-desktop.
 name: kde-plasma-desktop
 
 on:
@@ -19,7 +19,8 @@ permissions:
   packages: write
 
 env:
-  PLASMA_IMAGE: ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop
+  GHCR_IMAGE: ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop
+  QUAY_IMAGE: quay.io/muqtxdir/zarya-os/kde-plasma-desktop
 
 jobs:
   # one disk per architecture, pushed as latest-<arch>
@@ -55,15 +56,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: log in to quay
+        run: oras login quay.io --username "$QUAY_USERNAME" --password-stdin <<< "$QUAY_PASSWORD"
+        env:
+          QUAY_USERNAME: ${{ vars.QUAY_USERNAME }}
+          QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
+
       - name: push disk
         working-directory: desktop-images/mkosi.output
-        run: >-
-          oras push "$PLASMA_IMAGE:latest-$ARCH"
-          --artifact-type application/vnd.zarya.disk.raw
-          --artifact-platform "linux/$ARCH"
-          --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya"
-          --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
-          "zarya-plasma.raw.zst:application/zstd"
+        run: |
+          for image in "$GHCR_IMAGE" "$QUAY_IMAGE"; do
+            oras push "$image:latest-$ARCH" \
+              --artifact-type application/vnd.zarya.disk.raw \
+              --artifact-platform "linux/$ARCH" \
+              --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya" \
+              --annotation "org.opencontainers.image.revision=$GITHUB_SHA" \
+              "zarya-plasma.raw.zst:application/zstd"
+          done
 
       # tells the manifest job this disk was pushed in this run
       - name: mark as built
@@ -103,9 +112,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: log in to quay
+        run: oras login quay.io --username "$QUAY_USERNAME" --password-stdin <<< "$QUAY_PASSWORD"
+        env:
+          QUAY_USERNAME: ${{ vars.QUAY_USERNAME }}
+          QUAY_PASSWORD: ${{ secrets.QUAY_PASSWORD }}
+
       # oras reads each disk's platform from what --artifact-platform set
       - name: push index
-        run: >-
-          oras manifest index create "$PLASMA_IMAGE:latest"
-          "latest-amd64" "latest-arm64"
-          --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
+        run: |
+          for image in "$GHCR_IMAGE" "$QUAY_IMAGE"; do
+            oras manifest index create "$image:latest" \
+              "latest-amd64" "latest-arm64" \
+              --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
+          done

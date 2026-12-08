@@ -1,4 +1,4 @@
-# Builds zarya's GNOME disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/gnome-desktop and quay.io/muqtxdir/zarya-os/gnome-desktop.
+# Builds zarya's GNOME disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya/gnome-desktop and quay.io/muqtxdir/zarya/gnome-desktop.
 name: gnome-desktop
 
 on:
@@ -19,8 +19,8 @@ permissions:
   packages: write
 
 env:
-  GHCR_IMAGE: ghcr.io/muqtxdir/zarya-os/gnome-desktop
-  QUAY_IMAGE: quay.io/muqtxdir/zarya-os/gnome-desktop
+  GHCR_IMAGE: ghcr.io/muqtxdir/zarya/gnome-desktop
+  QUAY_IMAGE: quay.io/muqtxdir/zarya/gnome-desktop
 
 jobs:
   # one disk per release and architecture, pushed as <release>-<arch>

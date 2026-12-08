@@ -1,4 +1,4 @@
-# Builds zarya's KDE Plasma disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop and quay.io/muqtxdir/zarya-os/kde-plasma-desktop.
+# Builds zarya's KDE Plasma disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya/kde-plasma-desktop and quay.io/muqtxdir/zarya/kde-plasma-desktop.
 name: kde-plasma-desktop
 
 on:
@@ -19,8 +19,8 @@ permissions:
   packages: write
 
 env:
-  GHCR_IMAGE: ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop
-  QUAY_IMAGE: quay.io/muqtxdir/zarya-os/kde-plasma-desktop
+  GHCR_IMAGE: ghcr.io/muqtxdir/zarya/kde-plasma-desktop
+  QUAY_IMAGE: quay.io/muqtxdir/zarya/kde-plasma-desktop
 
 jobs:
   # one disk per release and architecture, pushed as <release>-<arch>

@@ -1,0 +1,119 @@
+# Builds zarya's GNOME disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/gnome-desktop.
+name: gnome-desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - desktop-images/**
+      - "!desktop-images/mkosi.profiles/plasma/**"
+      - sources/**
+      - keyrings/zarya.pgp
+      - .github/workflows/gnome-desktop.yml
+  schedule:
+    - cron: "15 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  GNOME_IMAGE: ghcr.io/muqtxdir/zarya-os/gnome-desktop
+
+jobs:
+  # one disk per release and architecture, pushed as <release>-<arch>
+  build:
+    name: gnome-desktop:${{ matrix.release }} (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [lts, latest]
+        arch: [amd64, arm64]
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ matrix.release }}-${{ matrix.arch }}
+      cancel-in-progress: true
+    container:
+      image: ghcr.io/muqtxdir/gh-ci/mkosi-ci:latest
+      options: --privileged
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop-images
+    env:
+      RELEASE: ${{ matrix.release }}
+      ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: build
+        run: mkosi --profile gnome --include "$RELEASE.conf" --image-id "zarya-gnome-$RELEASE" -f build
+
+      - name: log in to ghcr
+        run: oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: push disk
+        working-directory: desktop-images/mkosi.output
+        run: >-
+          oras push "$GNOME_IMAGE:$RELEASE-$ARCH"
+          --artifact-type application/vnd.zarya.disk.raw
+          --artifact-platform "linux/$ARCH"
+          --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya"
+          --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
+          "zarya-gnome-$RELEASE.raw.zst:application/zstd"
+
+      # tells the manifest job this disk was pushed in this run
+      - name: mark as built
+        run: touch "$GITHUB_WORKSPACE/built"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: built-${{ matrix.release }}-${{ matrix.arch }}
+          path: built
+          retention-days: 1
+
+  # tags each release's amd64 and arm64 disks together, per release so one's failed build doesn't hold back the other
+  manifest:
+    name: gnome-desktop:${{ matrix.release }}
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [lts, latest]
+    runs-on: ubuntu-slim
+    env:
+      RELEASE: ${{ matrix.release }}
+    steps:
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: built-${{ matrix.release }}-*
+
+      - name: check every arch was built
+        run: |
+          for arch in amd64 arm64; do
+            if [ ! -e "built-$RELEASE-$arch/built" ]; then
+              echo "::error::$RELEASE-$arch wasn't built in this run, leaving the $RELEASE tag as it is"
+              exit 1
+            fi
+          done
+
+      - uses: oras-project/setup-oras@v2.0.3
+
+      - name: log in to ghcr
+        run: oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # oras reads each disk's platform from what --artifact-platform set
+      - name: push index
+        run: >-
+          oras manifest index create "$GNOME_IMAGE:$RELEASE"
+          "$RELEASE-amd64" "$RELEASE-arm64"
+          --annotation "org.opencontainers.image.revision=$GITHUB_SHA"

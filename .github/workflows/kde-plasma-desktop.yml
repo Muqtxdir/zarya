@@ -1,14 +1,15 @@
-# Builds zarya's GNOME desktop disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/gnome-desktop.
-name: desktop-images
+# Builds zarya's KDE Plasma disk images from desktop-images/ and pushes them to ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop.
+name: kde-plasma-desktop
 
 on:
   push:
     branches: [main]
     paths:
       - desktop-images/**
+      - "!desktop-images/mkosi.profiles/gnome/**"
       - sources/**
       - keyrings/zarya.pgp
-      - .github/workflows/desktop-images.yml
+      - .github/workflows/kde-plasma-desktop.yml
   schedule:
     - cron: "15 3 * * 1"
   workflow_dispatch:
@@ -18,12 +19,12 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/muqtxdir/zarya-os/gnome-desktop
+  PLASMA_IMAGE: ghcr.io/muqtxdir/zarya-os/kde-plasma-desktop
 
 jobs:
-  # one disk per architecture, each built natively and pushed as latest-<arch>
+  # one disk per architecture, pushed as latest-<arch>
   build:
-    name: gnome-desktop (${{ matrix.arch }})
+    name: kde-plasma-desktop (${{ matrix.arch }})
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +48,7 @@ jobs:
           persist-credentials: false
 
       - name: build
-        run: mkosi -f build
+        run: mkosi --profile plasma --image-id zarya-plasma -f build
 
       - name: log in to ghcr
         run: oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$GITHUB_TOKEN"
@@ -57,14 +58,14 @@ jobs:
       - name: push disk
         working-directory: desktop-images/mkosi.output
         run: >-
-          oras push "$IMAGE:latest-$ARCH"
+          oras push "$PLASMA_IMAGE:latest-$ARCH"
           --artifact-type application/vnd.zarya.disk.raw
           --artifact-platform "linux/$ARCH"
           --annotation "org.opencontainers.image.source=https://github.com/Muqtxdir/zarya"
           --annotation "org.opencontainers.image.revision=$GITHUB_SHA"
-          "zarya.raw.zst:application/zstd"
+          "zarya-plasma.raw.zst:application/zstd"
 
-      # marks this arch as pushed in this run, for the manifest job
+      # tells the manifest job this disk was pushed in this run
       - name: mark as built
         run: touch "$GITHUB_WORKSPACE/built"
 
@@ -74,9 +75,9 @@ jobs:
           path: built
           retention-days: 1
 
-  # joins the per-arch disks under the latest tag
+  # tags the amd64 and arm64 disks together as latest
   manifest:
-    name: gnome-desktop
+    name: kde-plasma-desktop
     needs: build
     if: ${{ !cancelled() }}
     runs-on: ubuntu-slim
@@ -105,6 +106,6 @@ jobs:
       # oras reads each disk's platform from what --artifact-platform set
       - name: push index
         run: >-
-          oras manifest index create "$IMAGE:latest"
+          oras manifest index create "$PLASMA_IMAGE:latest"
           "latest-amd64" "latest-arm64"
           --annotation "org.opencontainers.image.revision=$GITHUB_SHA"

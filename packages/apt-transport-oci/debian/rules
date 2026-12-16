@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+
+export GOFLAGS = -trimpath -buildvcs=false -modcacherw
+export CGO_ENABLED = 0
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	go build -C src -buildmode=pie -ldflags="-s -w" -o ../oci ./cmd/usr-lib-apt-methods-oci
+
+override_dh_auto_test:
+	go test -C src ./...

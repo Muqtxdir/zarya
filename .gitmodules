@@ -1,0 +1,4 @@
+[submodule "packages/apt-transport-oci/src"]
+	path = packages/apt-transport-oci/src
+	url = https://github.com/AkihiroSuda/apt-transport-oci.git
+	branch = master

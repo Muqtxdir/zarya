@@ -1,0 +1,18 @@
+Source: apt-transport-oci
+Section: admin
+Priority: optional
+Maintainer: Muqtxdir <contact@muqtxdir.com>
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), ca-certificates, golang-go
+Rules-Requires-Root: no
+Homepage: https://github.com/AkihiroSuda/apt-transport-oci
+Vcs-Browser: https://github.com/Muqtxdir/zarya/tree/main/packages
+Vcs-Git: https://github.com/Muqtxdir/zarya.git
+
+Package: apt-transport-oci
+Architecture: any
+Multi-Arch: foreign
+Depends: ${misc:Depends}, apt, ca-certificates
+Description: apt method for OCI registries
+ Lets apt install packages from OCI registries such as ghcr.io and quay.io,
+ with oci:// sources. zarya's own archive is served this way.
